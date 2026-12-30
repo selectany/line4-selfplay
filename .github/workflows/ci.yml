@@ -1,0 +1,26 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install (CPU version of PyTorch)
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -e ".[dev]"
+        shell: bash
+      - name: Build the opponent
+        run: cmake -S opponent -B opponent/build && cmake --build opponent/build --config Release
+        shell: bash
+      - name: Check style
+        run: ruff check . && ruff format --check .
+        shell: bash
+      - name: Run tests
+        run: pytest
