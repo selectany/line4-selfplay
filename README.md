@@ -21,6 +21,8 @@ flowchart LR
     C --> D[Training]
     D --> E[Benchmark against<br/>a classic program]
     D --> A
+    E ~~~ F[" "]
+    style F fill:none,stroke:none
 ```
 
 1. **Self-play.** The network plays thousands of games against itself. Before each move, a tree search tries
