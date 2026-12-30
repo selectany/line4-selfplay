@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Build output, training data and trained networks
+opponent/build/
+runs/
+*.npz
+*.onnx
+*.pt
