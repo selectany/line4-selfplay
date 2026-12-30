@@ -116,9 +116,13 @@ trained on moves from an alpha-beta program, served as the starting point. Three
 | Round 2 | 10,000 | 1786 | 9 | 509 | 77.7% |
 | Round 3 (published) | 5,000 | 1728 | 6 | 570 | 75.1% |
 
-A draw counts as half a win. The margin of error is about 1.8 points, so self-play clearly improved the starting
-network, while the difference between rounds 2 and 3 is close to noise. An earlier benchmark of only 288 games had
-ranked round 3 first, which is why these numbers use eight times as many.
+A draw counts as half a win. The margin of error is about 1.8 points per network, so self-play clearly improved the
+starting network.
+
+**Why is round 3 the published one, when round 2 scored higher?** The choice was made earlier, with a benchmark of
+only 288 games, and round 3 came first there. The 2,304 games in this table were played later. They put round 2 ahead by
+2.6 points, but the margin of error for a difference between two networks is about 2.5 points, so the lead is
+borderline. The lesson: make the benchmark large enough before choosing a network.
 
 ### From random weights
 
