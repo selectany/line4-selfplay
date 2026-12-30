@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you publish results obtained with this software, please cite it as below.
+title: Line4 self-play
+abstract: Self-play training of a neural network for the game Line4, with a Gumbel tree search.
+type: software
+authors:
+  - family-names: Stefanov
+    given-names: Stefan
+url: https://line4-9x8.com
+repository-code: https://github.com/selectany/line4-selfplay
+date-released: 2026-12-29
+version: 1.0.0

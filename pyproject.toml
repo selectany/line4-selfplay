@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "line4-selfplay"
+version = "1.0.0"
+description = "Self-play training of a neural network for Line4, a four-in-a-row game on a 9x8 board"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "LicenseRef-PolyForm-Strict-1.0.0"
+license-files = ["LICENSE.md"]
+authors = [{ name = "Stefan Stefanov" }]
+dependencies = [
+    "numpy>=2.0",
+    "onnx>=1.18",
+    "onnxruntime>=1.22",
+    "onnxscript>=0.5",
+    "pyyaml>=6.0",
+    "torch>=2.9",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.9"]
+
+[project.urls]
+Homepage = "https://line4-9x8.com"
+Repository = "https://github.com/selectany/line4-selfplay"
+
+[project.scripts]
+line4-selfplay = "line4_selfplay.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "N", "RUF", "SIM", "UP", "W"]

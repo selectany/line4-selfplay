@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a network taught itself to play Line4</title>
+<meta name="description" content="An interactive guide to self-play training: look inside the search and watch the network improve.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div>
+    <p class="brand">Line4 self-play</p>
+    <h1>A network that taught itself to play</h1>
+    <p class="lead">Nobody showed it good moves. It started with random ones, played thousands of games against itself and learned from the results. This page shows how, using data recorded from a real training run.</p>
+    <p class="links">
+      <a class="button primary" href="https://line4-9x8.com">Play the game</a>
+      <a class="button" href="https://play.google.com/store/apps/details?id=com.line4.ninex8">Get it on Google Play</a>
+    </p>
+    <p class="rules">The rules: two players drop discs into 9 columns. The first with four in a row wins, in any direction.</p>
+  </div>
+  <div id="hero-board" class="board"></div>
+</header>
+
+<main>
+  <section>
+    <h2>The training loop</h2>
+    <p>Training repeats the same four steps. Follow one real position through all of them, or choose a step.</p>
+    <div id="loop" class="loop" role="group" aria-label="Training steps"></div>
+    <div class="panel">
+      <h3 id="loop-title"></h3>
+      <p id="loop-about"></p>
+      <div id="loop-stage" class="stage"></div>
+      <p id="loop-text" class="story" aria-live="polite"></p>
+      <div class="controls">
+        <button id="loop-play" class="button primary">Play</button>
+        <button id="loop-back" class="button">Back</button>
+        <button id="loop-next" class="button">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Look inside one decision</h2>
+    <p>The network has a quick first guess for every position. Before it moves, a search tries out what could happen next, 32 times. The hollow discs are moves that exist only in its imagination.</p>
+    <div class="split">
+      <div>
+        <div id="search-board" class="board"></div>
+        <div id="search-table" class="cells"></div>
+      </div>
+      <div class="side">
+        <p class="count" id="search-count"></p>
+        <p id="search-text" class="story" aria-live="polite"></p>
+        <input id="search-range" type="range" min="0" value="0" aria-label="Search step">
+        <div class="controls">
+          <button id="search-play" class="button primary">Play</button>
+          <button id="search-back" class="button">Back</button>
+          <button id="search-next" class="button">Next</button>
+        </div>
+        <dl>
+          <dt>First guess</dt><dd>How much the network likes each column before it thinks.</dd>
+          <dt>Tries</dt><dd>How often the search has explored that column.</dd>
+          <dt>Outlook</dt><dd>The average expected result: +1 is a sure win, -1 a sure loss.</dd>
+        </dl>
+        <p class="note">I chose this position because the search changes the network's mind here. An alpha-beta program looking 9 moves ahead picks the same final move.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Watch it get better</h2>
+    <p>After every round, the network plays 288 games against a classic alpha-beta program that never learns. Its score is the share of points it wins, with a draw worth half a point.</p>
+    <figure class="chart">
+      <figcaption>Score against the classic program after each training round</figcaption>
+      <div id="chart"></div>
+      <details><summary>Show the numbers</summary><div class="scroll"><table id="chart-table"></table></div></details>
+    </figure>
+    <p class="note">The network in the published game did not start from random weights. It began from an earlier network that was already trained.</p>
+
+    <h3>The same opening, three stages of training</h3>
+    <div id="match-tabs" class="controls" role="group" aria-label="Stage of training"></div>
+    <div class="split">
+      <div id="match-board" class="board"></div>
+      <div class="side">
+        <p class="legend"><span><i class="disc own"></i>The network</span><span><i class="disc other"></i>Classic program, 4 moves deep</span></p>
+        <p id="match-text" class="story" aria-live="polite"></p>
+        <div class="controls">
+          <button id="match-play" class="button primary">Play</button>
+          <button id="match-back" class="button">Back</button>
+          <button id="match-next" class="button">Next</button>
+        </div>
+        <p class="note">One opening, chosen because the untrained network loses it and the trained one wins it. The chart above shows the full picture.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Run it yourself</h2>
+    <p>The demo runs the whole loop with a tiny network in about a minute, without a graphics card. The README explains the setup.</p>
+    <pre><code>line4-selfplay train configs/demo.yaml</code></pre>
+    <p>To draw this page from your own full training run:</p>
+    <pre><code>python docs/make_data.py runs/full</code></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Created by Stefan Stefanov, author of <a href="https://line4-9x8.com">Line4</a>. <a href="https://github.com/selectany/line4-selfplay">Source code</a> available under PolyForm Strict 1.0.0.</p>
+</footer>
+<div id="tip" class="tip" hidden></div>
+<script src="data.js"></script>
+<script src="network.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

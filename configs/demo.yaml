@@ -1,0 +1,8 @@
+# Checks the whole pipeline in about a minute, even without a graphics card.
+# The resulting network is far too small and too briefly trained to play well.
+rounds: 2
+model: {channels: 16, blocks: 2, policy_hidden: 32, value_hidden: 32}
+search: {simulations: 8}
+self_play: {games: 40, workers: 2}
+training: {learning_rate: 0.001, window: 2}
+benchmark: {depths: [1, 2], games_per_depth: 10}

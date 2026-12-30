@@ -1,0 +1,6 @@
+# Training from random weights with the full-size network. Needs an NVIDIA card.
+# Everything not listed here keeps the default from src/line4_selfplay/config.py,
+# which are the settings used for the network in the published game.
+rounds: 16
+self_play: {games: 3000}
+training: {window: 5, epochs: 2, learning_rate: 0.001, min_learning_rate: 0.0002}
